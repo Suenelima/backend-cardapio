@@ -1,0 +1,30 @@
+# Render Blueprint - Backend Cardápio (Java 17 Spring Boot)
+# Plano Free - Web Service com Docker
+# https://docs.render.com/blueprint-spec
+
+services:
+  - type: web
+    name: backend-cardapio
+    runtime: docker
+    plan: free
+
+    # Render define PORT automaticamente (ex.: 10000 no Free)
+    # A aplicação usa server.port=${PORT:8080}
+
+    region: oregon
+
+    # Variáveis de ambiente - configurar no Dashboard do Render
+    # (não commitar valores sensíveis; usar Secrets no Render)
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+        # Ex.: jdbc:postgresql://dpg-xxx:5432/food (Internal URL do PostgreSQL no Render)
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+        # Usuário do banco (ex.: do PostgreSQL do Render)
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+        # Senha do banco - use "Secret File" ou "Secret" no Dashboard
+      # Opcional: memória JVM (Free tem limite)
+      - key: JAVA_OPTS
+        value: "-Xmx256m -Xms128m"
